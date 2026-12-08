@@ -1,0 +1,8 @@
+.gradle/
+build/
+*.class
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+.DS_Store

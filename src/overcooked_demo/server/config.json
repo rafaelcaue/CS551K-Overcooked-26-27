@@ -1,0 +1,14 @@
+{
+  "layouts": [
+    "cramped_room",
+    "asymmetric_advantages",
+    "coordination_ring",
+    "forced_coordination",
+    "scenario4",
+    "counter_circuit_o_1order",
+    "long_cook_time",
+    "pipeline"
+  ],
+  "max_duration": 360,
+  "ticks_per_second": 6
+}

@@ -1,0 +1,6 @@
+MAS kitchen {
+    environment: kitchen.Kitchen
+    agents:
+        chef0 chef.asl;
+        chef1 chef.asl;
+}

@@ -1,0 +1,28 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'io.github.jason-lang:jason-interpreter:3.2.1'
+    implementation 'io.socket:socket.io-client:2.1.2'
+    implementation 'org.json:json:20240303'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+application {
+    mainClass = 'jason.infra.local.RunLocalMAS'
+}
+
+tasks.named('run') {
+    args 'kitchen.mas2j', '--no-net'
+}
+
+defaultTasks 'run'

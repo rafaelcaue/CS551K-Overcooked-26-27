@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overcooked AI | CS551K</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script defer src="/static/lib/socket.io.min.js"></script>
+  <script id="layout-previews" type="application/json">{{ previews | tojson }}</script>
+  <script type="module" src="/static/js/index.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="course">CS551K · Software Agents and Multi-Agent Systems</p>
+      <h1>Overcooked AI</h1>
+    </header>
+
+    <div class="workspace">
+      <section class="panel setup" aria-labelledby="setup-title">
+        <h2 id="setup-title">Match setup</h2>
+        <form id="controls">
+          <label for="layout">Kitchen layout</label>
+          <select id="layout" name="layout" required>
+            {% for layout in layouts %}
+            <option value="{{ layout }}">{{ layout | replace('_', ' ') | title }}</option>
+            {% endfor %}
+          </select>
+          <label for="duration">Duration (seconds)</label>
+          <input id="duration" name="duration" type="number" min="1" max="{{ max_duration }}" value="{{ [30, max_duration] | min }}" step="1" required>
+          <button id="start" type="submit" disabled>Start match</button>
+          <button id="stop" type="button" hidden>Stop match</button>
+        </form>
+        <p id="connection" role="status">Connecting to the match server…</p>
+        <noscript>Enable JavaScript to start and watch a match.</noscript>
+      </section>
+
+      <section class="panel kitchen" aria-labelledby="kitchen-title">
+        <div class="kitchen-header">
+          <h2 id="kitchen-title" aria-live="polite">Layout preview</h2>
+          <dl id="match-stats" class="stats" hidden>
+            <div><dt>Score</dt><dd id="score">–</dd></div>
+            <div><dt>Time left</dt><dd id="time">–</dd></div>
+          </dl>
+        </div>
+        <div class="stage">
+          <div id="placeholder">Loading the layout preview…</div>
+          <canvas id="board" role="img" aria-label="Kitchen with the two Jason chefs" hidden></canvas>
+        </div>
+        <div class="team">
+          <span><i class="green"></i>chef0 · green hat</span>
+          <span><i class="purple"></i>chef1 · purple hat</span>
+        </div>
+        <dl id="orders" hidden>
+          <dt>Orders</dt><dd id="allowed"></dd>
+          <dt>Bonus orders</dt><dd id="bonus"></dd>
+        </dl>
+        <p id="result" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
